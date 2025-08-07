@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Andhra Pradesh - TTRAVE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { line-height: 1.6; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      background: #f8f9fa;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    header img { height: 60px; }
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 30px;
+      background: #f4f4f4;
+    }
+    .state-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .state-card:hover { transform: scale(1.05); }
+    .state-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+    .card-content h3 { margin-bottom: 10px; }
+    .card-content button {
+      padding: 8px 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card-content button:hover { background: #0056b3; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #f8f9fa;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" alt="TTRAVE Logo" />
+    <span>TTrave Hospitality</span>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../domestic.html">Domestic</a>
+      <a href="../international.html">International</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="overlay">
+      <h1 style="padding: 30px; text-align:center;">Welcome to Chhattisgarh</h1>
+    </div>
+  </section>
+
+  <main class="state-grid">
+    <script>
+      const locations = [
+        "Chitrakote Falls", "Barnawapara", "Jagdalpur", "Tirathgarh Falls", "Sirpur",
+        "Dantewada", "Raipur", "Mainpat", "Bilaspur", "Bastar"
+      ];
+      const grid = document.querySelector('.state-grid');
+      locations.forEach(place => {
+        const filename = place.toLowerCase().replace(/ /g, '_');
+        const card = document.createElement('div');
+        card.className = 'state-card';
+        card.innerHTML = `
+          <img src="../images/${filename}.jpg" alt="${place}" />
+          <div class="card-content">
+            <h3>${place}</h3>
+            <button onclick="window.location.href='${filename}.html'">Explore</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    </script>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 TTRAVE Tour & Travels. All rights reserved.</p>
+  </footer>
+</body>
+</html>

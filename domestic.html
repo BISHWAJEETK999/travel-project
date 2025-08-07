@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TTRAVE - Domestic Destinations</title>
+  <!-- Google Fonts for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1976d2;
+      --primary-dark: #125ba1;
+      --background: #f8f9fc;
+      --card-bg: #fff;
+      --text-main: #262f39;
+      --muted: #768394;
+      --shadow: 0 4px 25px rgba(25,118,210,0.09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text-main);
+      font-family: 'Poppins', 'Montserrat', Arial, sans-serif;
+    }
+
+    /* Improved Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 18px 6vw;
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(25,118,210,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 44;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 56px;
+      border-radius: 10px;
+      box-shadow: 0 2px 9px rgba(25,118,210,0.05);
+      display: block;
+    }
+
+    .logo span {
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+      flex-grow: 1;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      border-radius: 5px;
+      padding: 7px 14px;
+      transition: color 0.23s, background 0.12s;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: #e3eeff;
+      color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(110deg,rgba(25,118,210,.47) 28%,rgba(20,91,161,0.49) 100%),
+        url('images/domestic-banner.jpg') center/cover no-repeat;
+      padding: 68px 12px 64px 12px;
+      text-align: center;
+      color: #fff;
+      border-radius: 0 0 35px 35px;
+      margin-bottom: 16px;
+      min-height: 255px;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem,5vw,3rem);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-shadow: 0 3px 24px rgba(30,52,89,0.30);
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      margin: 22px auto 0 auto;
+      width: 100%; max-width: 370px;
+      display: flex;
+      background: rgba(255,255,255,0.93);
+      box-shadow: 0 2px 11px rgba(25,118,210,0.10);
+      border-radius: 22px;
+      padding: 4px 14px;
+      align-items: center;
+      gap: 7px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      font-size: 1.08rem;
+      font-family: inherit;
+      width: 100%;
+      color: #234;
+      outline: none;
+      padding: 8px 0;
+    }
+    .search-box input::placeholder {
+      color: #adc2e0;
+      font-family: inherit;
+    }
+
+    /* STATE GRID */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      padding: 48px 5vw 30px 5vw;
+      margin: auto;
+      max-width: 1400px;
+    }
+    .state-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: box-shadow .23s, transform .19s;
+      min-height: 298px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .state-card:focus-within,
+    .state-card:hover {
+      box-shadow: 0 10px 36px rgba(25,118,210,0.14);
+      transform: translateY(-6px) scale(1.015);
+    }
+    .state-card img {
+      width: 100%;
+      height: 162px;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius) var(--radius) 0 0;
+      transition: filter .22s;
+    }
+    .state-card:hover img {
+      filter: brightness(0.88) blur(.5px);
+    }
+    .state-card .overlay {
+      position: absolute;
+      inset: 0 0 auto 0;
+      top: 0;
+      background: linear-gradient(110deg,rgba(25,118,210,0.15) 45%,rgba(20,91,161,0.11) 100%);
+      opacity: 0;
+      transition: opacity .22s;
+      z-index: 1;
+    }
+    .state-card:hover .overlay {
+      opacity: 1;
+    }
+    .card-content {
+      padding: 19px 12px 22px 12px;
+      text-align: center;
+      z-index: 2;
+    }
+    .card-content h3 {
+      margin-bottom: 9px;
+      color: var(--primary-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.13rem;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+    .card-content button {
+      padding: 8px 24px;
+      background: linear-gradient(90deg,#1976d2 80%, #64b3f4 100%);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 9px rgba(25,118,210,0.10);
+      transition: background .14s, transform .13s;
+    }
+    .state-card:focus-within button,
+    .card-content button:hover {
+      background: linear-gradient(90deg,#115ba1 80%, #4a91cd 100%);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 12px 18px 12px;
+      background: #f3f5fa;
+      font-size: 1rem;
+      margin-top: 52px;
+      color: #728394;
+      letter-spacing: 0.11px;
+      border-top: 1.5px solid #e4e7ef;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 1000px) {
+      .state-grid { gap: 22px; padding: 32px 3vw 20px 3vw;}
+      header { padding: 15px 3vw; }
+      .hero { padding: 52px 6px 52px 6px;}
+    }
+    @media (max-width: 700px) {
+      .state-grid { gap: 16px; padding: 22px 4vw 12px 4vw;}
+      header {
+        justify-content: center;
+        gap: 20px;
+        padding: 15px 3vw;
+      }
+      .logo span {
+        font-size: 1.1rem;
+      }
+      nav {
+        justify-content: center;
+        gap: 10px;
+      }
+      .hero h1 { font-size: 1.3rem; }
+      .hero {
+        min-height: 132px;
+        border-radius: 0 0 18px 18px;
+        padding-bottom: 32px;
+      }
+      .state-card img { height: 111px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="TTRAVE Logo" />
+      <span>TTrave Hospitality</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="domestic.html" class="active">Domestic</a>
+      <a href="international.html">International</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Indian Destinations at a Glance</h1>
+
+    <!-- Optional: Search/filter box -->
+    <form class="search-box" onsubmit="return false;">
+      <svg width="20" height="20" fill="#1976d2" style="display:inline" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M14.293 13.293a8 8 0 111.414 1.414l4.3 4.3a1 1 0 01-1.414 1.414l-4.3-4.3zm-6.293 0A6 6 0 1012 6a6 6 0 00-4 11.293z"/>
+      </svg>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search state or region..."
+        aria-label="Search Indian destinations"
+        autocomplete="off"
+      />
+    </form>
+  </section>
+
+  <main class="state-grid" id="stateGrid"></main>
+
+  <footer>
+    <p>&copy; 2025 <b>TTRAVE Tour & Travels</b>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Data
+    const locations = [
+      "Andhra Pradesh",
+      "Arunachal Pradesh",
+      "Assam",
+      "Bihar",
+      "Chhattisgarh",
+      "Goa",
+      "Gujarat",
+      "Haryana",
+      "Himachal Pradesh",
+      "Jharkhand",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Odisha",
+      "Punjab",
+      "Rajasthan",
+      "Sikkim",
+      "Tamil Nadu",
+      "Telangana",
+      "Tripura",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal",
+      "Andaman and Nicobar Islands",
+      "Chandigarh",
+      "Dadra and Nagar Haveli and Daman and Diu",
+      "Delhi",
+      "Jammu and Kashmir",
+      "Ladakh",
+      "Lakshadweep",
+      "Puducherry"
+    ];
+
+    const grid = document.getElementById("stateGrid");
+
+    function getFilename(place) {
+      return place
+        .toLowerCase()
+        .replace(/\s+/g, "_")
+        .replace(/&/g, "and")
+        .replace(/,/g, "")
+        .replace(/__/g, "_");
+    }
+
+    // Render Cards
+    function renderCards(filtered) {
+      grid.innerHTML = "";
+      (filtered || locations).forEach(place => {
+        const filename = getFilename(place);
+        const card = document.createElement("div");
+        card.className = "state-card";
+        card.tabIndex = 0; // for keyboard accessibility
+        card.innerHTML = `
+          <div class="overlay"></div>
+          <img src="images/${filename}.jpg" alt="${place}" onerror="this.src='images/default.jpg';" />
+          <div class="card-content">
+            <h3>${place}</h3>
+            <button onclick="window.location.href='packages/${filename}.html'">Explore</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      if ((filtered || locations).length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#adb5bd;font-size:1.2rem;">No region found &#9785;</div>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCards();
+
+      // Search/filter logic
+      const search = document.getElementById("searchInput");
+      search.addEventListener("input", () => {
+        const val = search.value.trim().toLowerCase();
+        if (!val) return renderCards();
+        const filtered = locations.filter(s => s.toLowerCase().includes(val));
+        renderCards(filtered);
+      });
+    });
+  </script>
+</body>
+</html>

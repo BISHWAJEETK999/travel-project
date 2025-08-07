@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nature & Relax (2N/3D) | TTRAVE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1976d2;
+      --accent: #ef476f;
+      --background: #f7fafc;
+      --card: #fff;
+      --text: #262626;
+      --muted: #728394;
+      --footer-bg: #ebeff2;
+      --shadow: 0 4px 24px rgba(25, 118, 210, 0.07);
+      --radius: 14px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Poppins', 'Montserrat', Arial, sans-serif;
+    }
+    header {
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 18px 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+    header img {
+      height: 40px;
+    }
+    nav a {
+      margin-left: 32px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    nav a.active,
+    nav a:hover {
+      color: var(--primary);
+    }
+    .breadcrumbs {
+      color: var(--muted);
+      font-size: 0.98rem;
+      padding: 18px 6vw 0 6vw;
+    }
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: underline;
+      margin-right: 5px;
+    }
+    .breadcrumbs span {
+      margin-left: 3px;
+    }
+    .hero-img {
+      width: 100%;
+      min-height: 260px;
+      background: linear-gradient(rgba(30,52,89,0.42), rgba(28,87,123,0.22)),
+        url('../images/dooars2.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      background: rgba(0, 0, 0, 0.34);
+      padding: 26px 48px;
+      border-radius: var(--radius);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      box-shadow: 0 1px 25px rgba(25, 118, 210, 0.10);
+      margin: 50px 0;
+      text-align: center;
+      min-width: 320px;
+    }
+    main.booking-card {
+      max-width: 960px;
+      background: var(--card);
+      margin: -50px auto 50px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 22px;
+      margin-bottom: 17px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 7px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      font-size: 1.02rem;
+    }
+    h1.tour-title {
+      font-size: 2.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+    .price-box {
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 12px 0 20px;
+    }
+    .icons {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 13px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .icons span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .hotel:before {
+      content: "🏨";
+    }
+    .meal:before {
+      content: "🍽️";
+    }
+    .sightseeing:before {
+      content: "👁️";
+    }
+    .transfer:before {
+      content: "🚗";
+    }
+    .tablist {
+      display: flex;
+      gap: 25px;
+      border-bottom: 1.5px solid #ebeff2;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .tablist button {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 1.14rem;
+      padding: 13px 18px 12px 0;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.19s;
+    }
+    .tablist button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-content {
+      margin-top: 30px;
+      min-height: 160px;
+    }
+    .book-btn {
+      margin-top: 20px;
+      padding: 13px 34px;
+      border-radius: 6px;
+      background: linear-gradient(92deg, #1976d2 90%, #48a9ff 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 1.18rem;
+      display: inline-block;
+      box-shadow: 0 2px 12px rgba(25, 118, 210, 0.11);
+      transition: background 0.19s, box-shadow 0.16s;
+    }
+    .book-btn:hover,
+    .book-btn:focus {
+      background: linear-gradient(92deg, #115293 90%, #2686c7 100%);
+      box-shadow: 0 7px 24px rgba(25, 118, 210, 0.18);
+      transform: scale(1.03);
+      outline: none;
+    }
+    footer {
+      background: var(--footer-bg);
+      text-align: center;
+      padding: 26px 0 18px;
+      font-size: 1rem;
+      color: #728394;
+      border-top: 1.5px solid #e9ecf2;
+      margin-top: 50px;
+    }
+    @media (max-width: 600px) {
+      header,
+      .breadcrumbs,
+      main.booking-card {
+        padding-left: 3vw;
+        padding-right: 3vw;
+      }
+      main.booking-card {
+        padding: 18px 12px 13px 12px;
+      }
+      .hero-title {
+        font-size: 1.25rem;
+        padding: 16px 8px;
+        min-width: auto;
+      }
+      h1.tour-title {
+        font-size: 1.1rem;
+      }
+      .tablist button {
+        font-size: 0.95rem;
+        padding: 10px 8px 8px 0;
+      }
+      .icons {
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+  <script>
+    function showTab(tab) {
+      const tabs = ['overview', 'itinerary', 'inclusions', 'exclusions'];
+      tabs.forEach((id, idx) => {
+        const section = document.getElementById('tab-' + id);
+        const btn = document.getElementById('tabbtn' + (idx + 1));
+        if (section && btn) {
+          if (tab === idx + 1) {
+            section.style.display = 'block';
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+          } else {
+            section.style.display = 'none';
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+          }
+        }
+      });
+    }
+    window.onload = () => showTab(1);
+  </script>
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" alt="TTRAVE Logo" />
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../domestic.html" class="active">Domestic</a>
+      <a href="../international.html">International</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="breadcrumbs" aria-label="breadcrumb">
+    <a href="../index.html">Home</a> › 
+    <a href="../domestic.html">Tour Packages</a> › 
+    <span>Nature & Relax (2N/3D)</span>
+  </div>
+
+  <div class="hero-img" role="img" aria-label="Scenic Tea Garden View">
+    <span class="hero-title">Nature & Relax (2N/3D)</span>
+  </div>
+
+  <main class="booking-card" role="main">
+    <div class="badge" aria-label="Duration 2 nights and 3 days">2N/3D</div>
+    <h1 class="tour-title">Nature & Relax</h1>
+    <div class="price-box" aria-label="Price five thousand two hundred fifty rupees per person">₹5,250 per person</div>
+
+    <div class="icons" role="list">
+      <span class="hotel" role="listitem">Hotels</span>
+      <span class="meal" role="listitem">Meals</span>
+      <span class="sightseeing" role="listitem">Sightseeing</span>
+      <span class="transfer" role="listitem">Transfers</span>
+    </div>
+
+    <nav class="tablist" role="tablist" aria-label="Package details tabs">
+      <button role="tab" id="tabbtn1" aria-selected="true" aria-controls="tab-overview" onclick="showTab(1)" class="active">Overview</button>
+      <button role="tab" id="tabbtn2" aria-selected="false" aria-controls="tab-itinerary" onclick="showTab(2)">Itinerary</button>
+      <button role="tab" id="tabbtn3" aria-selected="false" aria-controls="tab-inclusions" onclick="showTab(3)">Inclusions</button>
+      <button role="tab" id="tabbtn4" aria-selected="false" aria-controls="tab-exclusions" onclick="showTab(4)">Exclusions</button>
+    </nav>
+
+    <section id="tab-overview" class="tab-content" role="tabpanel" aria-labelledby="tabbtn1">
+      <p>
+        This package is perfect for a short refreshing getaway. Stay at serene tea garden resorts and visit the beautiful destinations like Lava, Rishop, and Kalimpong with all meals and transport included.
+      </p>
+      <a href="https://forms.gle/your-google-form-link" target="_blank" rel="noopener noreferrer" class="book-btn" aria-label="Book Nature and Relax Package now">Book Now</a>
+    </section>
+
+    <section id="tab-itinerary" class="tab-content" role="tabpanel" aria-labelledby="tabbtn2" style="display:none;">
+      <ul>
+        <li><b>Day 1:</b> Arrival at tea garden resort, relax and enjoy local surroundings.</li>
+        <li><b>Day 2:</b> Visit Lava and Rishop's scenic spots and tea estates.</li>
+        <li><b>Day 3:</b> Explore Kalimpong, local markets, and depart.</li>
+      </ul>
+    </section>
+
+    <section id="tab-inclusions" class="tab-content" role="tabpanel" aria-labelledby="tabbtn3" style="display:none;">
+      <ul>
+        <li>Accommodation in tea garden resorts</li>
+        <li>All meals included (breakfast, lunch & dinner)</li>
+        <li>Transport for sightseeing and transfers</li>
+        <li>Entry fees and permits wherever applicable</li>
+        <li>All applicable taxes</li>
+      </ul>
+    </section>
+
+    <section id="tab-exclusions" class="tab-content" role="tabpanel" aria-labelledby="tabbtn4" style="display:none;">
+      <ul>
+        <li>Personal expenses and tips</li>
+        <li>Travel insurance</li>
+        <li>Optional activities not mentioned</li>
+        <li>GST and government taxes if any</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 TTRAVE Tour & Travels. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | TTRAVE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #1864f2;
+      --primary-dark: #1458d2;
+      --accent: #ffc371;
+      --bg-gradient: linear-gradient(135deg,#e6eefd 0%, #87b6f4 100%);
+      --glass-bg: rgba(255,255,255,0.33);
+      --glass-border: rgba(255,255,255,0.17);
+      --radius: 20px;
+      --shadow: 0 10px 35px 4px rgba(24,100,242,0.10);
+    }
+    /* Reset and base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Montserrat', Arial, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: #132738;
+      background-attachment: fixed;
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.3rem 2.5rem;
+      background: var(--primary);
+      box-shadow: 0 6px 28px rgba(24,100,242,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      user-select: none;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-shrink: 0;
+    }
+    .header-brand img {
+      height: 48px;
+      width: 48px;
+      border-radius: 7px;
+      box-shadow: 0 2px 9px rgba(25,115,232,0.12);
+      display: block;
+      user-select: none;
+    }
+    .header-brand span {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 5px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a:focus-visible {
+      background: #fff;
+      color: var(--primary);
+      outline: none;
+    }
+    nav a.active, nav a[aria-current="page"] {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: default;
+    }
+
+    /* Hero banner */
+    .hero-banner {
+      background: linear-gradient(90deg,#1458d2 50%, #41e3ea 100%);
+      color: #fff;
+      padding: 60px 0 32px 0;
+      text-align: center;
+      position: relative;
+    }
+    .hero-banner h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin: 0 0 8px 0;
+      animation: fadeUp 0.8s 0.1s both;
+    }
+    .hero-banner p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      margin-bottom: 13px;
+      opacity: .86;
+      animation: fadeUp 1s 0.3s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Contact Card Container */
+    .contact-main {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 67vh;
+      margin-inline: auto;
+      margin-top: 20px; /* slight overlap */
+      z-index: 22;
+      position: relative;
+      padding: 0 1rem;
+    }
+    /* Glassmorphism card */
+    .contact-card {
+      background: var(--glass-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 2.4rem 2.3rem 2.9rem 2.3rem;
+      display: flex;
+      flex-direction: row;
+      gap: 3.5rem;
+      min-width: 350px;
+      max-width: 950px;
+      margin: 36px 0 30px 0;
+      animation: fadeUp 0.7s 0.1s both;
+      align-items: stretch;
+    }
+    /* Contact Info Panel */
+    .info-panel {
+      flex: 1.3;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: rgba(245,251,255,0.2);
+      padding: 15px 0 8px 0;
+      border-right: 2px solid var(--glass-border);
+    }
+    .info-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 7px;
+    }
+    .info-block .icon {
+      font-size: 1.55rem;
+      background: linear-gradient(123deg,#1864f2 80%,#5edbfa 120%);
+      color: #fff;
+      border-radius: 50%;
+      padding: 11px 13px;
+      margin-right: 3px;
+      box-shadow: 0 2px 9px #b0ccff33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-block .info-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .info-title {
+      font-weight: 600;
+      font-size: 1.07rem;
+      color: #252861;
+      margin-bottom: 2px;
+    }
+    .info-val, .info-val a {
+      color: #1458d2;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color .22s;
+    }
+    .info-val a:hover {
+      color: var(--accent);
+    }
+
+    /* Social links */
+    .social-row {
+      display: flex; gap: 19px; margin-top: 11px;
+    }
+    .social-row a {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem;
+      width: 41px; height: 41px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#fff,#eaf1fe 80%);
+      color: #1864f2;
+      border: 1.5px solid #e3eefe;
+      box-shadow: 0 3px 14px #cbeaff33;
+      transition: background 0.18s, color 0.13s, transform 0.15s;
+    }
+    .social-row a:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.07) translateY(-2px);
+    }
+
+    /* Form Panel */
+    .form-panel {
+      flex: 2 2 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      padding-left: 2.5rem;
+    }
+    .form-panel h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin: 0 0 11px 0;
+      font-weight: 700;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1.08rem;
+      border-radius: 8px;
+      border: 1.5px solid #ccd7f4;
+      background: #f7faff;
+      color: #213058;
+      transition: border-color 0.20s;
+      margin-bottom: 2px;
+      font-family: inherit;
+    }
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ebf5fc;
+    }
+    form textarea { min-height: 110px; resize: vertical;}
+    form button {
+      margin-top: 6px;
+      padding: 13px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary) 88%, #3ec6ed 120%);
+      color: #fff;
+      box-shadow: 0 4px 15px 0 #c6e0fc77;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.19s, transform 0.13s;
+    }
+    form button:hover, form button:focus-visible {
+      background: var(--primary-dark);
+      transform: translateY(-2px) scale(1.045);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #eaf3fc;
+      text-align: center;
+      padding: 2.1rem 1.1rem 1.1rem 1.1rem;
+      font-size: 0.96rem;
+      color: #728394;
+      margin-top: 70px;
+      letter-spacing: 0.12px;
+      font-family: 'Poppins', sans-serif;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .contact-card {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 1.2rem 2.8rem 1.2rem;
+        margin-top: 18px;
+      }
+      .form-panel { padding-left: 0; }
+      nav {
+        justify-content: center;
+      }
+      header {
+        padding: 1rem 1.2rem;
+      }
+    }
+    @media (max-width: 700px) {
+      .contact-main { margin-top: 0; }
+      .contact-card {
+        min-width: unset;
+        max-width: 98vw;
+        padding: 1.3rem 0.4rem 1.7rem 0.4rem;
+        gap: 20px;
+      }
+      .info-panel {
+        border-right: none;
+        border-bottom: 2px solid var(--glass-border);
+        padding-bottom: 10px;
+      }
+      .form-panel { padding-left: 0;}
+      .hero-banner h1 { font-size: 2rem;}
+      nav {
+        gap: 12px;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-banner h1 { font-size: 1.28rem;}
+      .contact-card { padding: 0.7rem 0.1rem 0.6rem 0.1rem;}
+      .form-panel h2 { font-size: 1.08rem;}
+    }
+  </style>
+  <!-- Use Bootstrap Icons for social icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-brand" aria-label="TTRAVE logo and brand name">
+    <img src="images/logo.png" alt="TTRAVE Logo" />
+    <span>TTrave Hospitality</span>
+  </div>
+  <nav role="navigation" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="domestic.html">Domestic</a>
+    <a href="international.html">International</a>
+    <a href="contact.html" class="active" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<div class="hero-banner" role="banner" aria-label="Contact page banner">
+  <h1>We're Here to Help You Plan Your Journey!</h1>
+  <p>Contact TTRAVE for personalized travel guidance and support. <br/>We reply within 24 hours!</p>
+</div>
+
+<main class="contact-main" aria-label="Contact card area">
+  <div class="contact-card">
+    <section class="info-panel" aria-label="Contact details for TTRAVE">
+      <div class="info-block">
+        <span class="icon" aria-hidden="true">📞</span>
+        <div class="info-details">
+          <div class="info-title">Call Us</div>
+          <div class="info-val"><a href="tel:+918100331020">+91 8100331020</a></div>
+        </div>
+      </div>
+      <div class="info-block">
+        <span class="icon" aria-hidden="true">✉️</span>
+        <div class="info-details">
+          <div class="info-title">Email</div>
+          <div class="info-val"><a href="mailto:ttrave.travelagency@gmail.com">ttrave.travelagency@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-block">
+        <span class="icon" aria-hidden="true">📍</span>
+        <div class="info-details">
+          <div class="info-title">Office</div>
+          <div class="info-val" style="color:#444;font-size:0.98rem">
+            B-12, Shop No. - 111/19, Saptaparni Market,<br>
+            Kalyani Central Park - Ward No. 11,<br>
+            Nadia-741235, West Bengal, India
+          </div>
+        </div>
+      </div>
+      <div class="info-block" style="margin-bottom:0;">
+        <span class="icon" aria-hidden="true"><i class="bi bi-share-fill"></i></span>
+        <div class="info-details">
+          <div class="info-title">Social</div>
+          <div class="social-row">
+            <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+            <a href="https://twitter.com/" aria-label="Twitter" target="_blank" rel="noopener"><i class="bi bi-twitter"></i></a>
+            <a href="https://linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="form-panel" aria-label="Contact form panel">
+      <h2>Send Us a Message</h2>
+      <form action="#" method="POST" autocomplete="on">
+        <input type="text" name="name" placeholder="Your Name" required autocomplete="name" />
+        <input type="email" name="email" placeholder="Your Email" required autocomplete="email" />
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer role="contentinfo">
+  &copy; 2025 TTRAVE. All rights reserved.
+</footer>
+
+</body>
+</html>

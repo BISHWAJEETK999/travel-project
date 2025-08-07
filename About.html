@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us | Explore India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #0a3d62;
+      --accent-color: #f39c12;
+      --background-color: #f9f9f9;
+      --text-color: #333;
+      --card-bg: #fff;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Montserrat', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    header {
+      background-color: var(--primary-color);
+      padding: 15px 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-brand img {
+      height: 44px;
+      border-radius: 7px;
+      box-shadow: 0 2px 9px rgba(25,118,210,0.05);
+    }
+    .header-brand h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #fff;
+      user-select: none;
+      letter-spacing: 0.02em;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-color);
+    }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-color);
+      bottom: -4px;
+      left: 0;
+      border-radius: 4px;
+    }
+    .hero {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 110px 30px 120px;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(10,61,98,0.65);
+      z-index: 0;
+    }
+    .hero h2 {
+      position: relative;
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .hero p {
+      position: relative;
+      font-size: 1.35rem;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 500;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.25);
+      line-height: 1.4;
+    }
+    main.section {
+      max-width: 1000px;
+      margin: 60px auto 80px;
+      padding: 0 20px;
+    }
+    main.section h3 {
+      color: var(--primary-color);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+    main.section p {
+      font-size: 1.12rem;
+      color: #444;
+      line-height: 1.7;
+      max-width: 850px;
+      margin-bottom: 8px;
+    }
+    .values {
+      margin-top: 36px;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .value-card {
+      flex: 1 1 260px;
+      background-color: var(--card-bg);
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 22px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    .value-card:hover,
+    .value-card:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+      outline: none;
+    }
+    .value-card h4 {
+      margin-bottom: 16px;
+      color: var(--primary-color);
+      font-size: 1.28rem;
+    }
+    .value-card p {
+      flex-grow: 1;
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.5;
+    }
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 24px 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      user-select: none;
+      margin-top: 80px;
+    }
+    @media (max-width: 840px) {
+      .values {
+        justify-content: center;
+      }
+    }
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 24px;
+      }
+      .header-brand h1 {
+        font-size: 1.4rem;
+      }
+      nav {
+        gap: 14px;
+        justify-content: center;
+        width: 100%;
+        margin-top: 12px;
+      }
+      main.section {
+        margin: 42px auto 60px;
+      }
+      main.section h3 {
+        font-size: 1.7rem;
+      }
+      main.section p {
+        font-size: 1rem;
+      }
+      .hero {
+        padding: 70px 24px 80px;
+      }
+      .hero h2 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1.15rem;
+      }
+      .value-card {
+        flex: 1 1 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-brand">
+      <img src="images/logo.png" alt="TTrave Hospitality" />
+      <h1>TTrave Hospitality</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="domestic.html">Domestic</a>
+      <a href="international.html">International</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+
+  <section class="hero" role="banner" aria-label="About Our Journey Hero Section">
+    <h2>About Our Journey</h2>
+    <p>Bringing your dream destinations to life, one journey at a time.</p>
+  </section>
+
+
+  <main class="section" role="main">
+    <h3>Who We Are</h3>
+    <p>
+      Explore India is your trusted travel partner dedicated to curating unforgettable travel experiences.
+      With years of experience and a passion for discovery, we help you explore the rich culture,
+      stunning landscapes, and vibrant cities of India and the world.
+    </p>
+  </main>
+
+
+  <section class="section" aria-labelledby="mission-vision-values">
+    <h3 id="mission-vision-values">Our Mission, Vision &amp; Values</h3>
+    <div class="values">
+      <article class="value-card" tabindex="0" aria-label="Our Mission">
+        <h4>🌍 Our Mission</h4>
+        <p>To make travel accessible, enjoyable, and inspiring for everyone—across borders and budgets.</p>
+      </article>
+      <article class="value-card" tabindex="0" aria-label="Our Vision">
+        <h4>🚀 Our Vision</h4>
+        <p>To be the most innovative and customer-centric travel agency in India and globally.</p>
+      </article>
+      <article class="value-card" tabindex="0" aria-label="Our Values">
+        <h4>❤️ Our Values</h4>
+        <p>Integrity, Excellence, Personalization, Adventure, and Sustainability in everything we do.</p>
+      </article>
+    </div>
+  </section>
+
+
+  <footer role="contentinfo">
+    &copy; 2025 Explore India. All rights reserved.
+  </footer>
+</body>
+</html> 

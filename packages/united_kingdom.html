@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Japan Grand Tour & Flights from India | TTRAVE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1976d2;
+      --primary-hover: #115293;
+      --accent: #ef476f;
+      --background: #f7fafc;
+      --card: #fff;
+      --text: #262626;
+      --muted: #728394;
+      --footer-bg: #ebeff2;
+      --shadow: 0 8px 32px rgba(25, 118, 210, 0.09);
+      --radius: 14px;
+    }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Poppins', 'Montserrat', Arial, sans-serif;
+    }
+    header {
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 22px 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header img { height: 44px; }
+    nav a {
+      margin-left: 36px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav a:hover, nav a.active { color: var(--primary);}
+    .hero {
+      width: 100%;
+      min-height: 320px;
+      background: linear-gradient(rgba(19,37,73, 0.45), rgba(34,50,123,0.23)), 
+        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80") center center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-content {
+      color: #fff;
+      text-align: center;
+      margin: auto;
+      background: rgba(18,30,50,.42);
+      padding: 37px 35px 26px 35px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 32px rgba(25,118,210,0.14);
+      max-width: 590px;
+      position: relative;
+    }
+    .hero-content h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      letter-spacing: 1.3px;
+    }
+    .hero-content p {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-top: 0;
+      opacity: 0.97;
+    }
+    .card-section {
+      max-width: 1010px;
+      margin: -50px auto 42px auto;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 34px;
+      position: relative;
+      top: 0;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.04rem;
+      padding: 7px 20px;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .tour-title {
+      font-size: 2.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      margin: 10px 0 16px 0;
+      color: var(--primary);
+    }
+    .price-box {
+      font-size: 1.32rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0 0 20px 0;
+    }
+    .icons {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 16px;
+      font-size: 1.07rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .icons span { display: flex; align-items: center; gap: 8px;}
+    .hotel:before { content:"🏨"; }
+    .food:before { content:"🍱"; }
+    .guide:before { content:"🗺️"; }
+    .flight:before { content:"🛫"; }
+    .transfer:before { content:"🚄"; }
+    .tablist {
+      display: flex;
+      gap: 28px;
+      border-bottom: 2px solid #eaecef;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .tablist button {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 1.18rem;
+      padding: 12px 18px 12px 0;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s;
+    }
+    .tablist .active {
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+    }
+    .tab-content {
+      margin-top: 32px;
+      min-height: 170px;
+    }
+    .book-btn {
+      margin-top: 20px;
+      padding: 15px 37px;
+      border-radius: 7px;
+      background: linear-gradient(92deg, var(--primary) 88%, #48a9ff 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.18rem;
+      box-shadow: 0 2px 14px rgba(25,118,210,0.12);
+      letter-spacing: 1px;
+      display: inline-block;
+      border: none;
+      transition: background 0.19s, box-shadow 0.19s, transform 0.19s;
+    }
+    .book-btn:hover, .book-btn:focus {
+      background: linear-gradient(92deg, var(--primary-hover) 88%, #2672b7 100%);
+      box-shadow: 0 8px 32px rgba(25,118,210,0.17);
+      transform: scale(1.045);
+      outline: none;
+    }
+    footer {
+      background: var(--footer-bg);
+      text-align: center;
+      padding: 26px 0 18px;
+      font-size: 1rem;
+      color: #728394;
+      border-top: 1.5px solid #e9ecf2;
+    }
+    @media (max-width: 900px) {
+      header, .card-section, .hero-content { padding-left: 4vw; padding-right: 4vw;}
+    }
+    @media (max-width: 600px) {
+      header, .card-section, .breadcrumbs, .hero-content { padding-left: 3vw; padding-right: 3vw;}
+      main.booking-card { padding-left: 0; padding-right: 0; }
+      .hero-title { font-size: 1.21rem; padding: 14px 3px; min-width: auto;}
+      .tour-title { font-size: 1.03rem;}
+      .tablist button { font-size: .99rem; padding: 12px 6px 8px 0;}
+      .icons { gap: 13px; font-size: .93rem;}
+    }
+  </style>
+  <script>
+    function showTab(tab) {
+      const tabs = ['overview', 'itinerary', 'inclusions', 'exclusions', 'flights'];
+      tabs.forEach((id, idx) => {
+        const content = document.getElementById('tab-' + id);
+        const btn = document.getElementById('tabbtn' + (idx + 1));
+        if (tab === idx + 1) {
+          content.style.display = 'block';
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          content.style.display = 'none';
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+    window.onload = () => showTab(1);
+  </script>
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" alt="TTRAVE Logo" />
+    <span>TTrave Hospitality</span>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../international.html" class="active">International</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Japan Grand Tour &nbsp;<span style="font-size:1.6rem;">🗾&nbsp;日本</span></h1>
+      <p>
+        Explore the marvels of Japan with a scenic group tour and <b>direct flights from India</b>. Includes Tokyo, Kyoto, Mt. Fuji, Bullet Train ride and much more!<br>
+        <span style="color:var(--accent); font-weight:600;">Special Departure: Autumn 2025</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="card-section" role="main">
+    <div class="badge">7N/8D Group Tour</div>
+    <div class="tour-title">Japan Explorer: Tokyo·Kyoto·Osaka·Mt.Fuji</div>
+    <div class="price-box">From ₹1,89,000/person (Flights & Hotels Incl.)</div>
+    <div class="icons" role="list">
+      <span class="flight" role="listitem">Return Flights</span>
+      <span class="hotel" role="listitem">Hotels</span>
+      <span class="food" role="listitem">Meals</span>
+      <span class="transfer" role="listitem">Bullet Train</span>
+      <span class="guide" role="listitem">English Guide</span>
+    </div>
+
+    <nav class="tablist" role="tablist" aria-label="Package details tabs">
+      <button role="tab" id="tabbtn1" aria-selected="true" aria-controls="tab-overview" onclick="showTab(1)" class="active">Overview</button>
+      <button role="tab" id="tabbtn2" aria-selected="false" aria-controls="tab-itinerary" onclick="showTab(2)">Itinerary</button>
+      <button role="tab" id="tabbtn3" aria-selected="false" aria-controls="tab-inclusions" onclick="showTab(3)">Inclusions</button>
+      <button role="tab" id="tabbtn4" aria-selected="false" aria-controls="tab-exclusions" onclick="showTab(4)">Exclusions</button>
+      <button role="tab" id="tabbtn5" aria-selected="false" aria-controls="tab-flights" onclick="showTab(5)">Flights</button>
+    </nav>
+
+    <section id="tab-overview" class="tab-content" role="tabpanel" aria-labelledby="tabbtn1">
+      <p>
+        Embark on our premium group tour to Japan! Discover neon-lit Tokyo, serene Kyoto temples, the bustling streets of Osaka, and the breathtaking beauty of Mt. Fuji. Tour features a classic Bullet Train ride, authentic Japanese cuisine, local guides, and the best of heritage and ultra-modern attractions—perfect for families & explorers.
+      </p>
+      <a href="https://forms.gle/your-google-form-link" target="_blank" rel="noopener noreferrer" class="book-btn" aria-label="Book Japan Tour now">Book Now</a>
+    </section>
+
+    <section id="tab-itinerary" class="tab-content" role="tabpanel" aria-labelledby="tabbtn2" style="display:none;">
+      <ul>
+        <li><b>Day 1:</b> Depart India. Arrive Tokyo. Airport transfer to hotel. Welcome dinner.</li>
+        <li><b>Day 2:</b> Tokyo Highlights: Sensoji Temple, SkyTree Tower, Shibuya Scramble.</li>
+        <li><b>Day 3:</b> Mt. Fuji Tour & Lake Ashi cruise. Optional Onsen bath.</li>
+        <li><b>Day 4:</b> Bullet Train to Kyoto. Traditional tea ceremony & Fushimi Inari Shrine.</li>
+        <li><b>Day 5:</b> Explore Kyoto: Golden Pavilion, Gion geisha district, Nijo Castle.</li>
+        <li><b>Day 6:</b> Osaka day trip: Osaka Castle, Dotonbori, street food tour.</li>
+        <li><b>Day 7:</b> Free time for shopping. Optional Disney/Universal Studios tour.</li>
+        <li><b>Day 8:</b> Fly home from Osaka with unforgettable memories.</li>
+      </ul>
+    </section>
+
+    <section id="tab-inclusions" class="tab-content" role="tabpanel" aria-labelledby="tabbtn3" style="display:none;">
+      <ul>
+        <li>Round-trip airfare from India to Japan (Delhi/Mumbai/Kolkata - Tokyo/Osaka)</li>
+        <li>Hotel accommodation (4-star or similar) with daily breakfast</li>
+        <li>Airport transfers and all intercity transport (incl. Bullet Train ticket)</li>
+        <li>Guided sightseeing in English</li>
+        <li>All entry fees and attraction tickets as per itinerary</li>
+        <li>Daily meals: 7 breakfasts, 2 lunches, 2 dinners</li>
+        <li>Travel insurance, visa support, and taxes</li>
+      </ul>
+    </section>
+
+    <section id="tab-exclusions" class="tab-content" role="tabpanel" aria-labelledby="tabbtn4" style="display:none;">
+      <ul>
+        <li>Personal expenses (shopping, tips, optional tours)</li>
+        <li>Japan visa application fees (if not included in promotion)</li>
+        <li>Meals not mentioned in itinerary</li>
+        <li>Any items not specifically mentioned under inclusions</li>
+      </ul>
+    </section>
+
+    <section id="tab-flights" class="tab-content" role="tabpanel" aria-labelledby="tabbtn5" style="display:none;">
+      <p style="font-weight:600;color:var(--primary);margin-bottom:4px;">International Flights (Sample Schedule) </p>
+      <table style="width:100%;border-collapse:collapse;background:#f8fafc;border-radius:8px;">
+        <tr style="background:#e3effc;font-weight:600;">
+          <td style="padding:8px;">Sector</td>
+          <td style="padding:8px;">Flight</td>
+          <td style="padding:8px;">Depart</td>
+          <td style="padding:8px;">Arrive</td>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Delhi/Mumbai → Tokyo</td>
+          <td style="padding:8px;">Japan Airlines/JAL (Direct or One-stop)</td>
+          <td style="padding:8px;">23:15</td>
+          <td style="padding:8px;">07:45 +1</td>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Osaka → Delhi/Mumbai</td>
+          <td style="padding:8px;">JAL/ANA (Direct or One-stop)</td>
+          <td style="padding:8px;">11:30</td>
+          <td style="padding:8px;">17:40</td>
+        </tr>
+      </table>
+      <div style="margin-top:10px;color:var(--muted);font-size:0.98rem;">
+        *Final flight schedule, airline, and departure city can be chosen at booking time.<br>
+        *We assist with Japan visa, insurance, and airport check-in.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 TTRAVE Tour & Travels. All rights reserved.</p>
+  </footer>
+</body>
+</html>
